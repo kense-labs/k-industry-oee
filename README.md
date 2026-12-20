@@ -1,6 +1,6 @@
 # k-industry-oee
 
-K1851 · 设备效率统计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1851 · 设备效率统计 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 设备综合效率 (OEE = 可用率 x 性能率 x 良率，万分比 0..10000) 精确整数计算，拒绝运行时间超计划或良品超总数。
 
@@ -11,7 +11,7 @@ K1851 · 设备效率统计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_oee;`：
 
 ```sh
-k add kense-labs/k-industry-oee --version "^0.1.0"
+k add kense-labs/k-industry-oee --version "^0.1.1"
 k lock
 k audit
 ```
