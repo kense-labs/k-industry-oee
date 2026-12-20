@@ -9,5 +9,10 @@ fn main() {
     let bad = industry_oee::compute_oee(1000, 1200, 1, 500, 500);
     assert(!bad.ok && bad.rc == 1);
     assert(industry_oee::oee_diagnostic(bad.rc) == "invalid_time_parameters");
+
+    let b2 = industry_oee::compute_oee(1000, 800, 1, 100, 120);
+    assert(!b2.ok && b2.rc == 2);
+    assert(industry_oee::oee_diagnostic(0) == "ok");
+    assert(industry_oee::oee_diagnostic(2) == "invalid_production_counts");
     print("E2E OK");
 }
