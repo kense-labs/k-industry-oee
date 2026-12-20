@@ -1,7 +1,7 @@
 namespace industry_oee;
 
 import std;
-import .internal.core;
+import .internal.industry_oee_core;
 
 struct OeeReport {
     ok:               bool = false,
@@ -25,9 +25,9 @@ fn compute_oee(planned_sec: i64, run_sec: i64, ideal_cycle_sec: i64, total_parts
     if total_parts <= 0 || good_parts < 0 || good_parts > total_parts {
         return OeeReport { ok: false, rc: 2, .. };
     }
-    let avail_bps = core::ratio_bps(run_sec, planned_sec);
-    let perf_bps = core::ratio_bps(ideal_cycle_sec * total_parts, run_sec);
-    let qual_bps = core::ratio_bps(good_parts, total_parts);
+    let avail_bps = industry_oee_core::ratio_bps(run_sec, planned_sec);
+    let perf_bps = industry_oee_core::ratio_bps(ideal_cycle_sec * total_parts, run_sec);
+    let qual_bps = industry_oee_core::ratio_bps(good_parts, total_parts);
     let oee_bps = (((avail_bps * perf_bps) / 10000) * qual_bps) / 10000;
     return OeeReport {
         ok:               true,

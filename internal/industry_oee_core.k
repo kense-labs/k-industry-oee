@@ -1,4 +1,4 @@
-namespace core;
+namespace industry_oee_core;
 
 import std;
 
