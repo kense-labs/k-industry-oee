@@ -1,0 +1,8 @@
+{
+  "scope": "设备综合效率 (OEE = 可用率 x 性能率 x 良率，万分比 0..10000) 精确整数计算，拒绝运行时间超计划或良品超总数。",
+  "domain": "计划时间、运行时间、总产量与良品数共 16 组 OEE 统计验证。",
+  "mutant": [
+    "    let oee_bps = (((avail_bps * perf_bps) / 10000) * qual_bps) / 10000;",
+    "    let oee_bps = (avail_bps + perf_bps + qual_bps) / 3;"
+  ]
+}
