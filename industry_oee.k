@@ -12,13 +12,13 @@ struct OeeReport {
     oee_bps:          i64  = 0,
 }
 
-fn oee_diagnostic(rc: i64) -> const u8[:] {
+inline fn oee_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_time_parameters"; }
     return "invalid_production_counts";
 }
 
-fn compute_oee(planned_sec: i64, run_sec: i64, ideal_cycle_sec: i64, total_parts: i64, good_parts: i64) -> OeeReport {
+inline fn compute_oee(planned_sec: i64, run_sec: i64, ideal_cycle_sec: i64, total_parts: i64, good_parts: i64) -> OeeReport {
     if planned_sec <= 0 || run_sec <= 0 || run_sec > planned_sec || ideal_cycle_sec <= 0 {
         return OeeReport { ok: false, rc: 1, .. };
     }
